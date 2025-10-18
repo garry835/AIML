@@ -1,0 +1,43 @@
+# dataset paths (frames were created earlier by extract_frames.py)
+dataset:
+  frames_root: "frames"
+  train_split: "train"
+  test_split: "test"
+  classes: ["non-violent", "violent"]
+
+# choose model: "mc3_18" (lighter), "r3d_18" (stronger), "r2plus1d_18"
+model_type: "mc3_18"
+
+# input / sampling settings
+input:
+  clip_len: 12
+  frame_size: [96, 96]
+  frame_rate: 2
+
+# training hyperparams
+training:
+  batch_size: 2
+  num_epochs: 30
+  learning_rate: 0.00005
+  weight_decay: 0.0005
+  num_workers: 0
+  device: "cpu"         # change to "cuda" if you later use GPU
+  seed: 42
+  freeze_backbone: false  # set true to fine-tune only classifier head
+
+# output / checkpointing
+output:
+  model_dir: "models"
+  save_best_as: "best_model.pth"
+  save_last_as: "last_model.pth"
+  save_every_n_epochs: 1
+
+# debug flags (set quick_test true while debugging)
+debug:
+  quick_test: false
+  limit_train: 40
+  limit_test: 10
+
+# misc
+logging:
+  print_every_batches: 10
